@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة حلويات NOUR NOUR</title>
+    <link rel="shortcut icon" type="image/x-icon" href="logo.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink: #d17aa8;
+            --pink-dark: #b95e8f;
+            --navy: #2c3e50;
+            --bg: #f5f6fa;
+            --border: #e5e7eb;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+        body { background: var(--bg); color: #222; min-height: 100vh; }
+
+        .login-wrap {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .login-card {
+            width: 100%;
+            max-width: 400px;
+            background: #fff;
+            padding: 32px 26px;
+            border-radius: 16px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+        .login-card img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; margin: 0 auto 12px; }
+        .login-card h1 { font-size: 1.45rem; color: var(--pink-dark); margin-bottom: 6px; }
+        .login-card p { font-size: 0.92rem; color: #666; margin-bottom: 20px; }
+        .field { text-align: right; margin-bottom: 14px; }
+        .field label { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 5px; }
+        .field input, .field select {
+            width: 100%;
+            padding: 10px 13px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.96rem;
+            background: #fff;
+        }
+        .btn-main {
+            width: 100%;
+            background: var(--pink);
+            color: #fff;
+            border: none;
+            padding: 11px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-main:hover { background: var(--pink-dark); }
+        .err { color: #c0392b; font-weight: 700; font-size: 0.9rem; margin-top: 10px; min-height: 1.3em; }
+        .back-link { display: inline-block; margin-top: 14px; color: #666; text-decoration: none; font-weight: 700; font-size: 0.9rem; }
+
+        .topbar {
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--pink-dark); font-size: 1.15rem; }
+        .brand img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; }
+        .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+        .btn-sm {
+            border: 1px solid var(--border);
+            background: #fff;
+            color: #333;
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-sm:hover { background: #f3f4f6; }
+        .btn-danger { color: #c0392b; border-color: #f3c6c6; }
+
+        .wrap { max-width: 1120px; margin: 22px auto; padding: 0 16px 40px; }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+        .stat {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .stat span { color: #666; font-weight: 700; font-size: 0.92rem; }
+        .stat strong { color: var(--pink-dark); font-size: 1.7rem; }
+
+        .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+        .tab-btn {
+            border: 1.5px solid var(--border);
+            background: #fff;
+            padding: 10px 20px;
+            border-radius: 999px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .tab-btn.active { background: var(--pink); border-color: var(--pink); color: #fff; }
+
+        .list { display: grid; gap: 14px; }
+        .empty { background: #fff; padding: 34px; border-radius: 14px; text-align: center; color: #777; border: 1px solid var(--border); }
+
+        .card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px;
+        }
+        .card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #f1f2f4;
+        }
+        .badge { padding: 4px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 800; }
+        .b-new { background: #fff3cd; color: #8a5a00; }
+        .b-ok { background: #d4edda; color: #155724; }
+        .b-prep { background: #d1ecf1; color: #0c5460; }
+        .b-cancel { background: #f8d7da; color: #721c24; }
+
+        .meta { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.94rem; color: #444; margin-bottom: 10px; }
+        .meta a { color: var(--pink-dark); text-decoration: none; font-weight: 700; }
+        .items-box { background: #f9fafb; padding: 10px 14px; border-radius: 10px; margin: 10px 0; }
+        .items-box li { list-style: none; padding: 3px 0; }
+        .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .act { border: none; padding: 7px 14px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; color: #fff; }
+        .act-ok { background: #27ae60; }
+        .act-prep { background: #2980b9; }
+        .act-done { background: #34495e; }
+        .act-cancel { background: #c0392b; }
+        .act-edit { background: var(--pink); }
+        .act-del { background: #f3f4f6; color: #555; }
+
+        /* Products toolbar & grid */
+        .prod-toolbar {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .prod-toolbar select, .prod-toolbar input {
+            padding: 8px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.92rem;
+        }
+        .btn-add-prod {
+            background: #27ae60;
+            color: #fff;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .prod-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 14px;
+        }
+        .prod-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .prod-card img { width: 100%; height: 150px; object-fit: cover; }
+        .prod-body { padding: 14px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+        .prod-cat { font-size: 0.8rem; color: #777; font-weight: 700; }
+        .prod-price { color: #27ae60; font-weight: 800; font-size: 1.05rem; }
+
+        /* Simple Modal */
+        .modal-bg {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.55);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .modal-box {
+            width: 100%;
+            max-width: 440px;
+            background: #fff;
+            border-radius: 16px;
+            padding: 22px;
+        }
+        .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+        .modal-close { background: transparent; border: none; font-size: 1.6rem; cursor: pointer; }
+
+        [hidden] { display: none !important; }
+    </style>
+</head>
+<body>
+    <!-- تسجيل الدخول -->
+    <section class="login-wrap" id="login-view">
+        <div class="login-card">
+            <img src="img/home.jpg" alt="NOUR NOUR">
+            <h1>إدارة حلويات NOUR NOUR</h1>
+            <p>سجل الدخول لمتابعة الطلبات وتعديل المنتجات</p>
+            <form id="login-form">
+                <div class="field">
+                    <label for="admin-email">البريد الإلكتروني</label>
+                    <input type="email" id="admin-email" placeholder="11rafik112@gmail.com" required>
+                </div>
+                <div class="field">
+                    <label for="admin-password">كلمة المرور</label>
+                    <input type="password" id="admin-password" placeholder="••••••" required>
+                </div>
+                <button type="submit" class="btn-main">دخول</button>
+                <p class="err" id="login-error"></p>
+            </form>
+            <a href="/" class="back-link"><i class="fas fa-arrow-right"></i> العودة للمتجر</a>
+        </div>
+    </section>
+
+    <!-- لوحة الإدارة -->
+    <div id="dash-view" hidden>
+        <header class="topbar">
+            <div class="brand">
+                <img src="img/home.jpg" alt="NOUR NOUR">
+                <span>إدارة NOUR NOUR</span>
+            </div>
+            <div class="top-actions">
+                <button type="button" class="btn-sm" id="refresh-btn"><i class="fas fa-rotate"></i> تحديث</button>
+                <a href="/" class="btn-sm"><i class="fas fa-store"></i> عرض المتجر</a>
+                <button type="button" class="btn-sm btn-danger" id="logout-btn"><i class="fas fa-right-from-bracket"></i> خروج</button>
+            </div>
+        </header>
+
+        <main class="wrap">
+            <section class="stats">
+                <div class="stat"><span>طلبات جديدة</span><strong id="st-new">0</strong></div>
+                <div class="stat"><span>طلبات مؤكدة</span><strong id="st-conf">0</strong></div>
+                <div class="stat"><span>عدد المنتجات</span><strong id="st-prod">0</strong></div>
+            </section>
+
+            <div class="tabs">
+                <button type="button" class="tab-btn active" data-tab="orders">الطلبات (<span id="cnt-orders">0</span>)</button>
+                <button type="button" class="tab-btn" data-tab="products">المنتجات (<span id="cnt-products">0</span>)</button>
+            </div>
+
+            <!-- تبويب الطلبات -->
+            <div id="tab-orders" class="list"></div>
+
+            <!-- تبويب المنتجات -->
+            <div id="tab-products" hidden>
+                <div class="prod-toolbar">
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <select id="filter-cat"></select>
+                        <input type="search" id="search-prod" placeholder="ابحث عن منتج...">
+                    </div>
+                    <button type="button" class="btn-add-prod" id="add-prod-btn">
+                        <i class="fas fa-plus"></i> إضافة منتج جديد
+                    </button>
+                </div>
+                <div class="prod-grid" id="prod-grid"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- نافذة إضافة / تعديل منتج -->
+    <div class="modal-bg" id="prod-modal" hidden>
+        <div class="modal-box">
+            <div class="modal-head">
+                <h3 id="modal-title">إضافة منتج</h3>
+                <button type="button" class="modal-close" id="modal-close">&times;</button>
+            </div>
+            <form id="prod-form">
+                <input type="hidden" id="prod-id">
+                <div class="field">
+                    <label for="prod-name">اسم المنتج</label>
+                    <input type="text" id="prod-name" required>
+                </div>
+                <div class="field">
+                    <label for="prod-cat">القسم</label>
+                    <select id="prod-cat" required></select>
+                </div>
+                <div class="field">
+                    <label for="prod-price">السعر (د.ج)</label>
+                    <input type="number" id="prod-price" min="1" step="1" required>
+                </div>
+                <div class="field">
+                    <label for="prod-image">مسار أو رابط الصورة (مثال: img/bristige.jfif)</label>
+                    <input type="text" id="prod-image" placeholder="img/bristige.jfif">
+                </div>
+                <div class="field">
+                    <label for="prod-file">أو ارفع صورة من جهازك (اختياري)</label>
+                    <input type="file" id="prod-file" accept="image/png,image/jpeg,image/webp">
+                </div>
+                <button type="submit" class="btn-main" id="prod-save-btn">حفظ</button>
+                <p class="err" id="prod-err"></p>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

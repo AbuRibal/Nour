@@ -3,195 +3,88 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>nour</title>
+    <title>NOUR NOUR | حلويات تقليدية عصرية</title>
+    <meta name="description" content="حلويات NOUR NOUR التقليدية والعصرية — اطلب أشهى الحلويات الجزائرية مباشرة مع خدمة التوصيل أو الاستلام.">
     <link rel="stylesheet" href="style.css">
     <link rel="shortcut icon" type="image/x-icon" href="logo.ico">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Tajawal:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <!-- الهيدر مع الشعار -->
     <header class="header">
-        <div class="container">
-            <div class="logo">
-                <img src="img/home.jpg" alt="">
-                <!-- <i class="fas fa-utensils"></i> -->
-                <h1>NOUR NOUR</h1>
+        <div class="container header-bar">
+            <div class="header-spacer">
+                <a href="admin.html" class="admin-link" title="لوحة الإدارة">
+                    <i class="fas fa-user-shield"></i> الإدارة
+                </a>
             </div>
-            <p class="tagline">حلويات مميزة بأجواء لا تُنسى</p>
+            <div class="brand-center">
+                <div class="logo">
+                    <img src="img/home.jpg" alt="شعار حلويات NOUR NOUR">
+                    <h1>NOUR NOUR</h1>
+                </div>
+                <p class="tagline">حلويات مميزة بأجواء لا تُنسى</p>
+            </div>
+            <div class="header-actions">
+                <button type="button" class="cart-btn" id="cart-toggle" aria-label="سلة المشتريات">
+                    <i class="fas fa-shopping-basket"></i>
+                    <span class="cart-badge" id="cart-count">0</span>
+                </button>
+            </div>
         </div>
     </header>
 
-    <!-- التنقل بين الأقسام -->
+    <!-- التنقل بين الأقسام (مُدمج مع زر إظهار المزيد للهاتف) -->
     <nav class="menu-categories">
         <div class="container">
-            <button class="category-btn active" data-category="all">
-                <i class="fas fa-th-list"></i> الكل
-            </button>
-            <button class="category-btn" data-category="main">
-                الحلويات الرئيسية
-            </button>
-            <button class="category-btn" data-category="lesRusses">
-                Les russes
-            </button>
-            <button class="category-btn" data-category="qatifa">
-                صابلي القاطيفة
-            </button>
-            <button class="category-btn" data-category="coquillage">
-                Coquillage
-            </button>
-            <button class="category-btn" data-category="cigare">
-                Cigare
-            </button>
-            <button class="category-btn" data-category="k3ik3at">
-                كعيكعات
-            </button>
-            <button class="category-btn" data-category="bristige">
-                صابلي بريستيج
-            </button>
-            <button class="category-btn" data-category="tartulat">
-                طاغتولات
-            </button>
-            <button class="category-btn" data-category="nafas">
-                قاطو النفاس
-            </button>
-            <button class="category-btn" data-category="ghribia">
-                غربية
-            </button>
-            <button class="category-btn" data-category="mchawek">
-                مشوك
-            </button>
-            <button class="category-btn" data-category="tsharaq3">
-                تشاراك عريان
-            </button>
-            <button class="category-btn" data-category="tsharaqm">
-                تشاراك مسكر
+            <div class="categories-wrapper">
+                <button class="category-btn active" data-category="all">
+                    <i class="fas fa-th-list"></i> الكل
+                </button>
+                <button class="category-btn" data-category="main">الحلويات الرئيسية</button>
+                <button class="category-btn" data-category="lesRusses">Les russes</button>
+
+                <div class="extra-categories">
+                    <button class="category-btn" data-category="qatifa">صابلي القاطيفة</button>
+                    <button class="category-btn" data-category="coquillage">Coquillage</button>
+                    <button class="category-btn" data-category="cigare">Cigare</button>
+                    <button class="category-btn" data-category="k3ik3at">كعيكعات</button>
+                    <button class="category-btn" data-category="bristige">صابلي بريستيج</button>
+                    <button class="category-btn" data-category="tartulat">طاغتولات</button>
+                    <button class="category-btn" data-category="nafas">قاطو النفاس</button>
+                    <button class="category-btn" data-category="ghribia">غربية</button>
+                    <button class="category-btn" data-category="mchawek">مشوك</button>
+                    <button class="category-btn" data-category="tsharaq3">تشاراك عريان</button>
+                    <button class="category-btn" data-category="tsharaqm">تشاراك مسكر</button>
+                </div>
+            </div>
+
+            <button class="show-more-btn" id="showMoreBtn" type="button">
+                <span class="show-more-text">إظهار كل الأصناف</span>
+                <span class="show-more-icon">▼</span>
             </button>
         </div>
     </nav>
 
-    <!-- المحتوى الرئيسي - قائمة الطعام -->
-    <main class="container">
-        <section class="menu-section" id="main">
-            <h2 class="section-title">
-                الحلويات الرئيسية
-            </h2>
-            <div class="menu-grid">
-                <!-- الحولى محطوطة في js -->
-            </div>
-        </section>
-
-        <section class="menu-section" id="lesRusses">
-            <h2 class="section-title">
-                Les russes
-            </h2>
-            <div class="menu-grid">
-                <!-- الحولى محطوطة في js -->
-            </div>
-        </section>
-
-        <section class="menu-section" id="qatifa">
-            <h2 class="section-title">
-                صابلي القاطيفة
-            </h2>
-            <div class="menu-grid">
-                <!-- الحولى محطوطة في js -->
-            </div>
-        </section>
-
-        <section class="menu-section" id="coquillage">
-            <h2 class="section-title">
-                Coquillage
-            </h2>
-            <div class="menu-grid">
-                <!-- الحولى محطوطة في js -->
-            </div>
-        </section>
-
-        <section class="menu-section" id="cigare">
-            <h2 class="section-title">
-                cigare
-            </h2>
-            <div class="menu-grid">
-                <!-- الحولى محطوطة في js -->
-            </div>
-        </section>
-
-        <section class="menu-section" id="k3ik3at">
-            <h2 class="section-title">
-                كعيكعات
-            </h2>
-            <div class="menu-grid">
-                <!-- الحولى محطوطة في js -->
-            </div>
-        </section>
-
-        <section class="menu-section" id="bristige">
-            <h2 class="section-title">
-                صابلي بريستيج
-            </h2>
-            <div class="menu-grid">
-                <!-- الحولى محطوطة في js -->
-            </div>
-        </section>
-
-        <section class="menu-section" id="tartulat">
-            <h2 class="section-title">
-                طاغتولات
-            </h2>
-            <div class="menu-grid">
-                <!-- الحولى محطوطة في js -->
-            </div>
-        </section>
-
-        <section class="menu-section" id="nafas">
-            <h2 class="section-title">
-                قاطو النفاس
-            </h2>
-            <div class="menu-grid">
-                <!-- الحولى محطوطة في js -->
-            </div>
-        </section>
-
-        <section class="menu-section" id="ghribia">
-            <h2 class="section-title">
-                غربية
-            </h2>
-            <div class="menu-grid">
-                <!-- الحولى محطوطة في js -->
-            </div>
-        </section>
-
-        <section class="menu-section" id="mchawek">
-            <h2 class="section-title">
-                مشوك
-            </h2>
-            <div class="menu-grid">
-                <!-- الحولى محطوطة في js -->
-            </div>
-        </section>
-
-        <section class="menu-section" id="tsharaq3">
-            <h2 class="section-title">
-                تشاراك العريان
-            </h2>
-            <div class="menu-grid">
-                <!-- الحولى محطوطة في js -->
-            </div>
-        </section>
-
-        <section class="menu-section" id="tsharaqm">
-            <h2 class="section-title">
-                تشاراك مسكر
-            </h2>
-            <div class="menu-grid">
-                <!-- الحولى محطوطة في js -->
-            </div>
-        </section>
-
+    <!-- المحتوى الرئيسي - قائمة الحلويات -->
+    <main class="container" id="menu-container">
+        <section class="menu-section" id="main"><h2 class="section-title">الحلويات الرئيسية</h2><div class="menu-grid"></div></section>
+        <section class="menu-section" id="lesRusses"><h2 class="section-title">Les russes</h2><div class="menu-grid"></div></section>
+        <section class="menu-section" id="qatifa"><h2 class="section-title">صابلي القاطيفة</h2><div class="menu-grid"></div></section>
+        <section class="menu-section" id="coquillage"><h2 class="section-title">Coquillage</h2><div class="menu-grid"></div></section>
+        <section class="menu-section" id="cigare"><h2 class="section-title">Cigare</h2><div class="menu-grid"></div></section>
+        <section class="menu-section" id="k3ik3at"><h2 class="section-title">كعيكعات</h2><div class="menu-grid"></div></section>
+        <section class="menu-section" id="bristige"><h2 class="section-title">صابلي بريستيج</h2><div class="menu-grid"></div></section>
+        <section class="menu-section" id="tartulat"><h2 class="section-title">طاغتولات</h2><div class="menu-grid"></div></section>
+        <section class="menu-section" id="nafas"><h2 class="section-title">قاطو النفاس</h2><div class="menu-grid"></div></section>
+        <section class="menu-section" id="ghribia"><h2 class="section-title">غربية</h2><div class="menu-grid"></div></section>
+        <section class="menu-section" id="mchawek"><h2 class="section-title">مشوك</h2><div class="menu-grid"></div></section>
+        <section class="menu-section" id="tsharaq3"><h2 class="section-title">تشاراك العريان</h2><div class="menu-grid"></div></section>
+        <section class="menu-section" id="tsharaqm"><h2 class="section-title">تشاراك مسكر</h2><div class="menu-grid"></div></section>
     </main>
 
-    <!-- معلومات الاتصال -->
+    <!-- معلومات الاتصال الحقيقية -->
     <footer class="footer">
         <div class="container">
             <h2 class="footer-title">
@@ -202,29 +95,61 @@
                     <i class="fas fa-phone"></i>
                     <div>
                         <h3>رقم الهاتف</h3>
-                        <a href="tel:0541282481">0541282481</a>
+                        <a href="tel:0541282481" dir="ltr">0541 28 24 81</a>
                     </div>
                 </div>
                 <div class="contact-item">
                     <i class="fab fa-instagram"></i>
                     <div>
                         <h3>حساب انستقرام</h3>
-                        <a href="https://www.instagram.com/food_with_nour?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank">food_with_nour</a>
+                        <a href="https://www.instagram.com/food_with_nour?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer">food_with_nour</a>
                     </div>
                 </div>
                 <div class="contact-item">
                     <i class="fab fa-facebook"></i>
                     <div>
                         <h3>صفحة الفيسبوك</h3>
-                        <a href="https://www.facebook.com/nour.noor.514225" target="_blank">nour nour</a>
+                        <a href="https://www.facebook.com/nour.noor.514225" target="_blank" rel="noopener noreferrer">nour nour</a>
                     </div>
                 </div>
             </div>
             <div class="copyright">
-                <p>© 2025 nour nour. جميع الحقوق محفوظة.</p>
+                <p>&copy; <span id="year">2026</span> NOUR NOUR. جميع الحقوق محفوظة.</p>
             </div>
         </div>
     </footer>
+
+    <!-- سلة الطلبات الجانبية -->
+    <div class="cart-overlay" id="cart-overlay" hidden></div>
+    <aside class="cart-drawer" id="cart-drawer" aria-label="سلة الطلبات" hidden>
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-basket"></i> سلة طلباتك</h3>
+            <button type="button" class="cart-close" id="cart-close" aria-label="إغلاق السلة">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <p class="cart-empty">السلة فارغة حالياً. أضف حلويات من القائمة!</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total-row">
+                <span>الإجمالي:</span>
+                <strong id="cart-total">0 د.ج</strong>
+            </div>
+            <form id="orderConfirmForm" class="order-form" novalidate>
+                <input type="text" id="ord-name" placeholder="الاسم الكامل" required>
+                <input type="tel" id="ord-phone" placeholder="رقم الهاتف (05XX...)" required>
+                <select id="ord-type">
+                    <option value="توصيل">توصيل للمنزل</option>
+                    <option value="استلام من المحل">استلام من المحل</option>
+                </select>
+                <input type="text" id="ord-address" placeholder="عنوان التوصيل" required>
+                <input type="text" id="ord-notes" placeholder="ملاحظات (الكمية/المناسبة...)">
+                <button type="submit" class="btn-confirm" id="confirmOrderBtn">
+                    <i class="fas fa-check-circle"></i> تأكيد الطلب الآن
+                </button>
+            </form>
+            <button type="button" class="btn-clear-cart" id="clear-cart">تفريغ السلة</button>
+        </div>
+    </aside>
 
     <script src="script.js"></script>
 </body>
